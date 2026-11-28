@@ -1,0 +1,4 @@
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+.sb-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;transition:all .3s ease;background:rgba(20,14,40,.96);border:1px solid rgba(167,139,250,.5);color:#fff;padding:14px 20px;border-radius:14px;font:500 15px Inter,system-ui,sans-serif;z-index:50;max-width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sb-toast.show{opacity:1;transform:translateX(-50%)}
