@@ -12,6 +12,6 @@ window.SOAPY = {
   // Contas (Supabase). Enquanto vazio, a página de conta oferece o download direto.
   supabaseUrl: 'https://zndnjocydwxtfdujteuz.supabase.co',
   supabaseKey: 'sb_publishable_RiKdhMwLCqugFswU-U0BPQ_qGLt9Wlx',   // chave publicável (anon/publishable) — pode ficar no site
-  discord: '',
+  discord: 'https://discord.gg/jrpAF8RjzX',
   support: 'mailto:suportesoapyboost@hotmail.com'
 };
