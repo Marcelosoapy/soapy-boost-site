@@ -21,6 +21,7 @@
     if (/already registered|already exists/i.test(m)) return 'Esse e-mail já tem conta. Use «Entrar».';
     if (/Password should be/i.test(m)) return 'A senha precisa ter pelo menos 8 caracteres.';
     if (/rate limit|too many/i.test(m)) return 'Muitas tentativas. Espere um minuto e tente de novo.';
+    if (/not authorized|sending|confirmation email/i.test(m)) return 'Não conseguimos enviar o e-mail agora. Tente de novo em alguns minutos ou fale com o suporte.';
     return 'Não foi possível concluir: ' + m;
   }
   function download() {

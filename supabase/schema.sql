@@ -19,6 +19,10 @@ create table if not exists public.downloads (
 );
 create index if not exists downloads_user_id_idx on public.downloads (user_id);
 
+-- acesso pela API (o projeto não libera tabelas novas automaticamente)
+grant select on public.profiles to authenticated;
+grant select, insert on public.downloads to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.downloads enable row level security;
 

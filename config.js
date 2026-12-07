@@ -10,8 +10,8 @@ window.SOAPY = {
     lifetime: ''    // R$ 269,90 único
   },
   // Contas (Supabase). Enquanto vazio, a página de conta oferece o download direto.
-  supabaseUrl: '',
-  supabaseKey: '',   // chave publicável (anon/publishable) — pode ficar no site
+  supabaseUrl: 'https://zndnjocydwxtfdujteuz.supabase.co',
+  supabaseKey: 'sb_publishable_RiKdhMwLCqugFswU-U0BPQ_qGLt9Wlx',   // chave publicável (anon/publishable) — pode ficar no site
   discord: '',
   support: 'mailto:suporte@soapyboost.com.br'
 };

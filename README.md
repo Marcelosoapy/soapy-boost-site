@@ -34,6 +34,10 @@ Enquanto `supabaseUrl`/`supabaseKey` estiverem vazios em `config.js`, a página 
 
 O plano do cliente (`profiles.plan`) só pode ser alterado pelo servidor — nunca pelo navegador.
 
+**Situação atual:** projeto `soapy-boost` (São Paulo, organização "Soapy Boost") ligado. A confirmação de e-mail está **desligada**
+porque o envio de e-mails padrão do Supabase só entrega para membros da equipe. Para ligar confirmação e "Esqueci a senha"
+para clientes, configure um SMTP próprio (ex.: Brevo, grátis) em *Authentication › Emails › SMTP Settings*.
+
 ## Regra dos planos (igual ao app)
 
 - **Preços:** Mensal R$ 24,90 · Anual R$ 179,90 (40% off frente a 12× o mensal) · Vitalício R$ 269,90.
