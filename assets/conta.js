@@ -123,3 +123,35 @@
   });
   sb.auth.getSession().then(function (r) { render(r.data.session); });
 })();
+
+// ------------------------------------------------------------------
+//  Popup de termos e privacidade
+// ------------------------------------------------------------------
+(function () {
+  var ov = document.getElementById('legal');
+  if (!ov) return;
+  var body = document.getElementById('lgBody');
+  var last = null;
+  function pane(name) {
+    Array.prototype.forEach.call(ov.querySelectorAll('[data-pane]'), function (p) { p.hidden = p.getAttribute('data-pane') !== name; });
+    Array.prototype.forEach.call(ov.querySelectorAll('[data-lg]'), function (b) { b.classList.toggle('on', b.getAttribute('data-lg') === name); });
+    body.scrollTop = 0;
+  }
+  function open(name) { last = document.activeElement; pane(name || 'termos'); ov.hidden = false; document.body.classList.add('lg-open'); ov.querySelector('.lg-x').focus(); }
+  function close() { ov.hidden = true; document.body.classList.remove('lg-open'); if (last) last.focus(); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-legal]'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(a.getAttribute('data-legal')); });
+  });
+  Array.prototype.forEach.call(ov.querySelectorAll('[data-lg]'), function (b) { b.onclick = function () { pane(b.getAttribute('data-lg')); }; });
+  Array.prototype.forEach.call(ov.querySelectorAll('[data-lg-close]'), function (b) { b.onclick = close; });
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) close(); });
+  body.addEventListener('scroll', function () {
+    if (body.scrollTop + body.clientHeight >= body.scrollHeight - 30) document.getElementById('lgHint').textContent = '✔ Você chegou ao fim';
+  });
+  document.getElementById('lgAccept').onclick = function () {
+    var cb = document.querySelector('#fSignup input[name=terms]');
+    if (cb) cb.checked = true;
+    close();
+  };
+})();

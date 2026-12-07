@@ -59,7 +59,7 @@ a{color:#67E8F9}a:hover{color:#A5F3FC}
 @supports (animation-timeline: view()){.sb-motion .sb-reveal{animation:sb-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
 @media (prefers-reduced-motion: reduce){.sb-motion *{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=202612062326">
 </head>
 <body style="margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 10% -10%,rgba(124,58,237,.35),transparent 60%),radial-gradient(900px 600px at 100% 10%,rgba(34,211,238,.18),transparent 60%),#0A0618;font-family:Inter,system-ui,sans-serif;color:#fff">
   <header style="max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center">
@@ -92,7 +92,7 @@ a{color:#67E8F9}a:hover{color:#A5F3FC}
         <label class="acc-field"><span>Seu nome</span><input name="name" autocomplete="name" required maxlength="80"></label>
         <label class="acc-field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
         <label class="acc-field"><span>Senha (mínimo 8 caracteres)</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
-        <label class="acc-check"><input type="checkbox" name="terms" required> <span>Li e aceito os <a href="termos.html#termos" target="_blank">termos de uso</a> e a <a href="termos.html#privacidade" target="_blank">política de privacidade</a>.</span></label>
+        <label class="acc-check"><input type="checkbox" name="terms" required> <span>Li e aceito os <a href="termos.html#termos" data-legal="termos">termos de uso</a> e a <a href="termos.html#privacidade" data-legal="privacidade">política de privacidade</a>.</span></label>
         <button class="acc-btn" type="submit">Criar conta e baixar</button>
       </form>
       <form id="fLogin" data-form="login" hidden>
@@ -144,8 +144,69 @@ a{color:#67E8F9}a:hover{color:#A5F3FC}
     </section>
   </main>
 
+
+  <!-- Termos e privacidade (popup) -->
+  <div class="lg-overlay" id="legal" hidden role="dialog" aria-modal="true" aria-labelledby="lgHead">
+    <div class="lg-box">
+      <div class="lg-head">
+        <div class="lg-brand"><img src="assets/logo.png" alt=""><strong id="lgHead">Soapy Boost</strong></div>
+        <div class="lg-tabs" role="tablist">
+          <button type="button" data-lg="termos" class="on">Termos de uso</button>
+          <button type="button" data-lg="privacidade">Privacidade</button>
+        </div>
+        <button type="button" class="lg-x" data-lg-close aria-label="Fechar">✕</button>
+      </div>
+      <div class="lg-body" id="lgBody">
+        <div class="lg-pane" data-pane="termos">
+      <h3 class="lg-title">Termos de uso</h3>
+      <p class="legal-date">Contrato de licença de uso (usuário final) · versão de dezembro de 2026</p>
+      <p>Ao instalar, copiar ou usar o Soapy Boost (“Software”), você concorda com estes termos. Se não concordar, não instale nem use o Software.</p>
+      <h2>1. Licença</h2>
+      <p>O Software é licenciado, não vendido. Você recebe uma licença pessoal, limitada, não exclusiva e intransferível para usar o Software no(s) computador(es) do seu plano, apenas para otimizar e configurar o seu próprio computador (“Finalidade Licenciada”).</p>
+      <h2>2. Restrições</h2>
+      <p>Você não pode transferir, sublicenciar, alugar ou duplicar o Software (exceto uma cópia de segurança razoável), nem fazer engenharia reversa, descompilar ou desmontar o Software, exceto quando a lei aplicável permitir expressamente.</p>
+      <h2>3. Componentes de terceiros</h2>
+      <p>O Software contém código licenciado ao licenciante pela Advanced Micro Devices, Inc. (“AMD”) — o componente <code>bin\SoapyAmd.exe</code>, baseado no AMD ADLX SDK. A AMD é expressamente terceira beneficiária deste contrato. NVIDIA e AMD são marcas de seus respectivos donos; o Soapy Boost não é afiliado nem endossado por elas.</p>
+      <h2>4. Exportação</h2>
+      <p>Você deve cumprir todas as leis e regulamentos de exportação e importação dos Estados Unidos e de outros países aplicáveis.</p>
+      <h2>5. Isenção de garantias</h2>
+      <p>O Software é fornecido “no estado em que se encontra”, sem garantias de qualquer tipo, expressas ou implícitas, incluindo comerciabilidade e adequação a um propósito específico. Nem o licenciante nem a AMD garantem que o Software funcionará sem erros ou interrupções.</p>
+      <h2>6. Limitação de responsabilidade</h2>
+      <p>Na extensão máxima permitida pela lei, nem o licenciante nem a AMD serão responsáveis por danos indiretos, incidentais, especiais ou consequenciais, perda de dados ou lucros decorrentes do uso do Software. O Software cria backup e permite desfazer suas alterações; mantenha seus dados importantes com backup.</p>
+      <h2>7. Planos, pagamento e reembolso</h2>
+      <p>O plano Grátis não tem custo nem prazo. Os planos Pro (Mensal, Anual e Vitalício) são pagos conforme os valores informados no site no momento da compra. Você pode cancelar a assinatura quando quiser, sem multa, e tem 7 dias a partir da compra para pedir reembolso integral, conforme o Código de Defesa do Consumidor.</p>
+      <h2>8. Atualizações</h2>
+      <p>Este contrato vale para o Software como distribuído originalmente e para todas as atualizações instaladas, usadas ou acessadas depois.</p>
+      <h2>9. Encerramento</h2>
+      <p>A licença termina automaticamente se você violar estes termos.</p>
+    </div>
+        <div class="lg-pane" data-pane="privacidade" hidden>
+      <h3 class="lg-title">Privacidade (LGPD)</h3>
+      <p class="legal-date">Como tratamos os seus dados, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018)</p>
+      <h2>Quais dados coletamos</h2>
+      <ul>
+        <li><b>Na sua conta do site:</b> nome, e-mail e senha (guardada de forma criptografada, nem nós conseguimos vê-la), plano contratado e a data de cada download do app.</li>
+        <li><b>No app:</b> o Soapy Boost funciona no seu computador. Ele não envia seus arquivos, histórico, jogos ou configurações para nós. Para ativar o Pro, usa um “ID do PC” — um código gerado a partir do hardware, sem dados pessoais.</li>
+        <li><b>Atualizações:</b> o app consulta o GitHub para saber se há versão nova; o GitHub pode registrar o endereço IP dessa consulta, conforme a política dele.</li>
+      </ul>
+      <h2>Para que usamos</h2>
+      <p>Para criar e manter a sua conta, liberar o download, controlar o plano contratado, dar suporte e avisar sobre mudanças importantes no serviço. Não vendemos nem compartilhamos seus dados para publicidade.</p>
+      <h2>Onde ficam</h2>
+      <p>Os dados da conta ficam no Supabase, em servidores na região de São Paulo. O site é servido pela Cloudflare. Pagamentos, quando disponíveis, serão processados pela plataforma de pagamento escolhida, que recebe apenas o necessário para a cobrança.</p>
+      <h2>Seus direitos</h2>
+      <p>Você pode pedir a qualquer momento para ver, corrigir, exportar ou apagar seus dados, e revogar seu consentimento. Basta escrever para <a href="mailto:suporte@soapyboost.com.br">suporte@soapyboost.com.br</a>.</p>
+    </div>
+      </div>
+      <div class="lg-foot">
+        <span class="lg-hint" id="lgHint">Role até o fim para ler tudo</span>
+        <button type="button" class="acc-btn ghost" data-lg-close>Fechar</button>
+        <button type="button" class="acc-btn" id="lgAccept">Li e aceito</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="assets/conta.js"></script>
+  <script src="config.js?v=202612062326"></script>
+  <script src="assets/conta.js?v=202612062326"></script>
 </body>
 </html>
