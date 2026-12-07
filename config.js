@@ -5,9 +5,9 @@ window.SOAPY = {
   // Links de pagamento (Mercado Pago, Kiwify, Hotmart, Stripe...). Vazio = mostra "em breve".
   // O e-mail da conta é enviado junto (?email=) para o pagamento ficar ligado ao cliente.
   checkout: {
-    monthly: '',    // R$ 24,90/mês
-    annual: '',     // R$ 179,90/ano
-    lifetime: ''    // R$ 269,90 único
+    monthly: 'https://pay.kiwify.com.br/8SHNR36',    // R$ 24,90/mês
+    annual: 'https://pay.kiwify.com.br/9v3agrH',     // R$ 179,90/ano
+    lifetime: 'https://pay.kiwify.com.br/cAgHijN'    // R$ 269,90 único
   },
   // Contas (Supabase). Enquanto vazio, a página de conta oferece o download direto.
   supabaseUrl: 'https://zndnjocydwxtfdujteuz.supabase.co',

@@ -59,7 +59,7 @@ a{color:#67E8F9}a:hover{color:#A5F3FC}
 @supports (animation-timeline: view()){.sb-motion .sb-reveal{animation:sb-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
 @media (prefers-reduced-motion: reduce){.sb-motion *{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=202612062340">
+<link rel="stylesheet" href="assets/site.css?v=202612072027">
 </head>
 <body style="margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 10% -10%,rgba(124,58,237,.35),transparent 60%),radial-gradient(900px 600px at 100% 10%,rgba(34,211,238,.18),transparent 60%),#0A0618;font-family:Inter,system-ui,sans-serif;color:#fff">
   <header style="max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center">
@@ -130,9 +130,25 @@ a{color:#67E8F9}a:hover{color:#A5F3FC}
         </ol>
       </div>
 
+      <div id="ativar" hidden style="margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)">
+        <strong style="font-size:18px">Ativar o Pro no seu PC</strong>
+        <p style="color:#A9A3C7;font-size:14px;margin:6px 0 0">No app, abra <b>Conta</b> e copie o <b>ID deste PC</b>. Cole aqui e gere o seu código de ativação.</p>
+        <form id="fActivate" class="acc-row" style="align-items:flex-end">
+          <label class="acc-field" style="flex:1;min-width:220px;margin:0"><span>ID do PC</span><input name="machine" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required maxlength="19" style="text-transform:uppercase;font-family:ui-monospace,Consolas,monospace"></label>
+          <button class="acc-btn" type="submit">Gerar código</button>
+        </form>
+        <div id="codeBox" hidden style="margin-top:14px">
+          <span style="color:#A9A3C7;font-size:14px">Seu código (cole no app, em <b>Conta › Ativar</b>):</span>
+          <textarea id="codeOut" readonly rows="4" style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.35);color:#E9E6FF;font:13px/1.4 ui-monospace,Consolas,monospace;resize:none;word-break:break-all"></textarea>
+          <button class="acc-btn ghost" id="codeCopy" type="button" style="margin-top:8px">Copiar código</button>
+        </div>
+        <div id="pcs" style="margin-top:16px;font-size:14px;color:#A9A3C7"></div>
+      </div>
+
       <div id="assinar" style="margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)">
         <strong style="font-size:18px">Liberar o Pro</strong>
         <p style="color:#A9A3C7;font-size:14px;margin:6px 0 0">Todas as 47 otimizações, painel NVIDIA/AMD, perfis por jogo e reaplicação automática.</p>
+        <p style="color:#FDE68A;font-size:13px;margin:6px 0 0">Use no pagamento o <b>mesmo e-mail desta conta</b>: é assim que o Pro é liberado sozinho, em segundos.</p>
         <div class="acc-row">
           <button class="acc-btn ghost" data-buy="monthly" type="button">Mensal · R$ 24,90</button>
           <button class="acc-btn" data-buy="annual" type="button">Anual · R$ 179,90 <small>(40% off)</small></button>
@@ -206,7 +222,7 @@ a{color:#67E8F9}a:hover{color:#A5F3FC}
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js?v=202612062340"></script>
-  <script src="assets/conta.js?v=202612062340"></script>
+  <script src="config.js?v=202612072027"></script>
+  <script src="assets/conta.js?v=202612072027"></script>
 </body>
 </html>

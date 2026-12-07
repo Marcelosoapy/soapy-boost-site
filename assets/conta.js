@@ -104,6 +104,10 @@
     $('pEmail').textContent = u.email;
     sb.from('profiles').select('plan, plan_expires').eq('id', u.id).maybeSingle().then(function (r) {
       var p = (r.data && r.data.plan) || 'free';
+      // assinatura vencida conta como Grátis
+      if ((p === 'monthly' || p === 'annual') && r.data.plan_expires && new Date(r.data.plan_expires) < new Date()) p = 'free';
+      $('ativar').hidden = p === 'free';
+      if (p !== 'free') listPcs();
       var el = $('pPlan');
       el.textContent = PLAN[p] || p.toUpperCase();
       el.style.cssText = p === 'free' ? 'background:rgba(34,211,238,.15);color:#67E8F9;border:1px solid rgba(34,211,238,.4)' : 'background:rgba(250,204,21,.15);color:#FDE047;border:1px solid rgba(250,204,21,.5)';
@@ -116,6 +120,63 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function (b) { b.onclick = function () { buy(b.getAttribute('data-buy'), u.email); }; });
     if (wantPlan) { var t = document.querySelector('[data-buy="' + wantPlan + '"]'); if (t) { t.focus(); location.hash = 'assinar'; } }
   }
+
+  // ------------------------------------------------------------------
+  //  Ativação: gera o código SB1 para o PC informado (função "license" no Supabase)
+  // ------------------------------------------------------------------
+  function licenseCall(body) {
+    return sb.auth.getSession().then(function (s) {
+      var tok = s.data.session ? s.data.session.access_token : '';
+      return fetch(C.supabaseUrl + '/functions/v1/license', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok, 'apikey': C.supabaseKey },
+        body: JSON.stringify(body)
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || j.error) throw new Error(j.error || ('Erro ' + r.status)); return j; }); });
+    });
+  }
+  function listPcs() {
+    licenseCall({ action: 'list' }).then(function (j) {
+      var box = $('pcs'); box.innerHTML = '';
+      var title = document.createElement('div');
+      title.textContent = 'PCs ativados: ' + j.machines.length + ' de ' + j.limit;
+      box.appendChild(title);
+      j.machines.forEach(function (m) {
+        var row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:10px;align-items:center;margin-top:6px';
+        var code = document.createElement('code'); code.textContent = m.machine_id;
+        var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'acc-link'; rm.textContent = 'remover';
+        rm.onclick = function () {
+          if (!confirmRemove(m.machine_id)) return;
+          licenseCall({ action: 'remove', machine: m.machine_id }).then(listPcs, function (e) { msg('panelMsg', e.message, 'err'); });
+        };
+        row.appendChild(code); row.appendChild(rm); box.appendChild(row);
+      });
+    }, function () {});
+  }
+  function confirmRemove(id) {
+    // confirmação simples sem janela do navegador: clique duas vezes no mesmo "remover"
+    if (confirmRemove.last === id) { confirmRemove.last = null; return true; }
+    confirmRemove.last = id;
+    msg('panelMsg', 'Clique em «remover» de novo para tirar o PC ' + id + ' da conta. Ele volta ao Grátis quando o código atual vencer.', 'ok');
+    return false;
+  }
+  $('fActivate').onsubmit = function (e) {
+    e.preventDefault(); var f = e.target; busy(f, true);
+    var id = f.machine.value.trim().toUpperCase().replace(/[^0-9A-F]/g, '');
+    if (id.length === 16) id = id.match(/.{4}/g).join('-');
+    licenseCall({ action: 'issue', machine: id }).then(function (j) {
+      busy(f, false);
+      $('codeBox').hidden = false; $('codeOut').value = j.token;
+      msg('panelMsg', 'Pronto! Código do ' + j.planName + ' gerado para o PC ' + id + '.' + (j.exp ? ' Ele se renova sozinho no app enquanto a assinatura estiver ativa.' : ''), 'ok');
+      listPcs();
+    }, function (err) { busy(f, false); msg('panelMsg', err.message, 'err'); });
+  };
+  $('codeCopy').onclick = function () {
+    var t = $('codeOut'); t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(
+      function () { msg('panelMsg', 'Código copiado. Cole no app em Conta › Ativar.', 'ok'); },
+      function () { document.execCommand('copy'); });
+  };
 
   sb.auth.onAuthStateChange(function (ev, session) {
     if (ev === 'PASSWORD_RECOVERY') { show('auth'); tab('newpass'); return; }
