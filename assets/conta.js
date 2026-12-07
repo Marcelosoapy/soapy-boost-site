@@ -1,0 +1,124 @@
+// Soapy Boost — página de conta: cadastro, login, recuperar senha, download e assinatura.
+(function () {
+  var C = window.SOAPY || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var PLAN = { free: 'GRÁTIS', monthly: 'PRO MENSAL', annual: 'PRO ANUAL', lifetime: 'PRO VITALÍCIO', founder: 'FUNDADOR' };
+  var params = new URLSearchParams(location.search);
+  var wantPlan = params.get('plano');
+
+  function msg(box, text, kind) { var m = $(box); m.hidden = !text; m.className = 'acc-msg ' + (kind || 'ok'); m.textContent = text || ''; }
+  function show(id) { $('auth').hidden = id !== 'auth'; $('panel').hidden = id !== 'panel'; }
+  function tab(name) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-form]'), function (f) { f.hidden = f.getAttribute('data-form') !== name; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === name); });
+    msg('authMsg', '');
+  }
+  function busy(form, on) { var b = form.querySelector('button[type=submit]'); if (b) { b.disabled = on; } }
+  function pt(err) {
+    var m = (err && err.message) || String(err);
+    if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+    if (/Email not confirmed/i.test(m)) return 'Confirme seu e-mail primeiro: abrimos um link na sua caixa de entrada.';
+    if (/already registered|already exists/i.test(m)) return 'Esse e-mail já tem conta. Use «Entrar».';
+    if (/Password should be/i.test(m)) return 'A senha precisa ter pelo menos 8 caracteres.';
+    if (/rate limit|too many/i.test(m)) return 'Muitas tentativas. Espere um minuto e tente de novo.';
+    return 'Não foi possível concluir: ' + m;
+  }
+  function download() {
+    msg('panelMsg', 'Baixando… Extraia a pasta e abra o "Soapy Boost.exe".', 'ok');
+    location.href = C.download;
+  }
+  function buy(plan, email) {
+    var url = (C.checkout || {})[plan];
+    if (!url) { msg('panelMsg', 'Os pagamentos abrem em breve. Baixe grátis agora: quando o Pro chegar, ele é liberado no mesmo app, sem reinstalar.', 'ok'); return; }
+    window.open(url + (url.indexOf('?') < 0 ? '?' : '&') + 'email=' + encodeURIComponent(email || ''), '_blank', 'noopener');
+  }
+
+  // ------------------------------------------------------------------
+  //  Sem Supabase configurado: download direto (o site funciona do mesmo jeito)
+  // ------------------------------------------------------------------
+  if (!C.supabaseUrl || !C.supabaseKey || !window.supabase) {
+    show('panel');
+    $('heroTitle').textContent = 'Baixe o Soapy Boost';
+    $('heroText').textContent = 'Grátis, sem cartão. O Pro é liberado no mesmo app, sem reinstalar.';
+    $('pPlan').style.cssText = 'background:rgba(34,211,238,.15);color:#67E8F9;border:1px solid rgba(34,211,238,.4)';
+    $('pName').textContent = 'gamer'; $('pEmail').textContent = 'As contas abrem em breve.';
+    $('logout').hidden = true;
+    $('dl').onclick = download;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function (b) { b.onclick = function () { buy(b.getAttribute('data-buy'), ''); }; });
+    return;
+  }
+
+  var sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
+
+  // abas e formulários
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.onclick = function () { tab(b.getAttribute('data-tab')); }; });
+  $('forgot').onclick = function () { tab('forgot'); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (b) { b.onclick = function () { tab('login'); }; });
+
+  $('fSignup').onsubmit = function (e) {
+    e.preventDefault(); var f = e.target; busy(f, true);
+    sb.auth.signUp({
+      email: f.email.value.trim(), password: f.password.value,
+      options: { data: { name: f.name.value.trim() }, emailRedirectTo: location.origin + location.pathname + '#baixar' }
+    }).then(function (r) {
+      busy(f, false);
+      if (r.error) return msg('authMsg', pt(r.error), 'err');
+      if (!r.data.session) return msg('authMsg', 'Conta criada! Enviamos um link de confirmação para ' + f.email.value.trim() + '. Clique nele para liberar o download.', 'ok');
+      render(r.data.session);
+    });
+  };
+  $('fLogin').onsubmit = function (e) {
+    e.preventDefault(); var f = e.target; busy(f, true);
+    sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value }).then(function (r) {
+      busy(f, false);
+      if (r.error) return msg('authMsg', pt(r.error), 'err');
+      render(r.data.session);
+    });
+  };
+  $('fForgot').onsubmit = function (e) {
+    e.preventDefault(); var f = e.target; busy(f, true);
+    sb.auth.resetPasswordForEmail(f.email.value.trim(), { redirectTo: location.origin + location.pathname }).then(function (r) {
+      busy(f, false);
+      msg('authMsg', r.error ? pt(r.error) : 'Se existir uma conta com esse e-mail, o link chega em instantes.', r.error ? 'err' : 'ok');
+    });
+  };
+  $('fNewPass').onsubmit = function (e) {
+    e.preventDefault(); var f = e.target; busy(f, true);
+    sb.auth.updateUser({ password: f.password.value }).then(function (r) {
+      busy(f, false);
+      if (r.error) return msg('authMsg', pt(r.error), 'err');
+      sb.auth.getSession().then(function (s) { render(s.data.session); });
+    });
+  };
+  $('logout').onclick = function () { sb.auth.signOut().then(function () { show('auth'); tab('login'); }); };
+
+  // painel de quem está logado
+  function render(session) {
+    if (!session) { show('auth'); if (wantPlan) tab('signup'); return; }
+    var u = session.user;
+    show('panel');
+    $('heroTitle').textContent = 'Sua conta Soapy Boost';
+    $('heroText').textContent = 'Baixe o app, acompanhe o seu plano e libere o Pro por aqui.';
+    $('pName').textContent = (u.user_metadata && u.user_metadata.name) || u.email.split('@')[0];
+    $('pEmail').textContent = u.email;
+    sb.from('profiles').select('plan, plan_expires').eq('id', u.id).maybeSingle().then(function (r) {
+      var p = (r.data && r.data.plan) || 'free';
+      var el = $('pPlan');
+      el.textContent = PLAN[p] || p.toUpperCase();
+      el.style.cssText = p === 'free' ? 'background:rgba(34,211,238,.15);color:#67E8F9;border:1px solid rgba(34,211,238,.4)' : 'background:rgba(250,204,21,.15);color:#FDE047;border:1px solid rgba(250,204,21,.5)';
+      if (r.data && r.data.plan_expires) $('pExp').textContent = '· até ' + new Date(r.data.plan_expires).toLocaleDateString('pt-BR');
+      $('assinar').hidden = p === 'lifetime' || p === 'founder';
+    });
+    $('dl').onclick = function () {
+      sb.from('downloads').insert({ user_id: u.id, user_agent: navigator.userAgent.slice(0, 200) }).then(function () { download(); }, function () { download(); });
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function (b) { b.onclick = function () { buy(b.getAttribute('data-buy'), u.email); }; });
+    if (wantPlan) { var t = document.querySelector('[data-buy="' + wantPlan + '"]'); if (t) { t.focus(); location.hash = 'assinar'; } }
+  }
+
+  sb.auth.onAuthStateChange(function (ev, session) {
+    if (ev === 'PASSWORD_RECOVERY') { show('auth'); tab('newpass'); return; }
+    if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') render(session);
+  });
+  sb.auth.getSession().then(function (r) { render(r.data.session); });
+})();

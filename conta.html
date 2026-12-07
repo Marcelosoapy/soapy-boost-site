@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha conta — Soapy Boost</title>
+<meta name="description" content="Mais FPS, menos travadas e menos input lag. O Soapy Boost otimiza o Windows para o seu hardware, prova o ganho com benchmark e desfaz tudo com um clique. Grátis para começar.">
+<meta property="og:title" content="Soapy Boost — Seu PC no modo turbo">
+<meta property="og:description" content="Otimizador de Windows para jogos: 47 otimizações com status, benchmark antes e depois, Sessão de jogo e Central AMD Radeon.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="theme-color" content="#0A0618">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0618}
+a{color:#67E8F9}a:hover{color:#A5F3FC}
+@keyframes sb-drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,60px) scale(1.15)}}
+@keyframes sb-drift2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-90px,40px) scale(.95)}}
+@keyframes sb-drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-70px)}}
+@keyframes sb-rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}50%{transform:translateY(-45vh) translateX(18px)}100%{transform:translateY(-95vh) translateX(-12px);opacity:0}}
+@keyframes sb-shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes sb-pulse{0%{box-shadow:0 0 0 0 rgba(255,122,26,.55),0 10px 40px rgba(255,122,26,.45)}70%{box-shadow:0 0 0 16px rgba(255,122,26,0),0 10px 40px rgba(255,122,26,.45)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0),0 10px 40px rgba(255,122,26,.45)}}
+@keyframes sb-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+@keyframes sb-knob{0%,30%{left:3px}45%,100%{left:19px}}
+@keyframes sb-track{0%,30%{background:rgba(255,255,255,.15)}45%,100%{background:#8B5CF6}}
+@keyframes sb-draw{0%{stroke-dashoffset:1200}55%,100%{stroke-dashoffset:0}}
+@keyframes sb-fade{0%,40%{opacity:1}70%,100%{opacity:.18}}
+@keyframes sb-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sb-scan{0%{top:0}100%{top:100%}}
+@keyframes sb-pop{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes sb-spin{to{transform:rotate(360deg)}}
+@keyframes sb-grid{from{background-position:0 0}to{background-position:0 60px}}
+@keyframes sb-blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sb-reveal{from{opacity:.55;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
+.sb-motion .sb-b1{animation:sb-drift1 14s ease-in-out infinite}
+.sb-motion .sb-b2{animation:sb-drift2 17s ease-in-out infinite}
+.sb-motion .sb-b3{animation:sb-drift3 12s ease-in-out infinite}
+.sb-motion .sb-bubble{animation:sb-rise linear infinite}
+.sb-motion .sb-grad{animation:sb-shine 5s linear infinite}
+.sb-motion .sb-cta{animation:sb-pulse 2.2s ease-out infinite}
+.sb-motion .sb-float{animation:sb-float 6s ease-in-out infinite}
+.sb-motion .sb-knob{animation:sb-knob 4s ease-out infinite}
+.sb-motion .sb-track{animation:sb-track 4s ease-out infinite}
+.sb-motion .sb-draw{stroke-dasharray:1200;animation:sb-draw 5s ease-out infinite}
+.sb-motion .sb-fade{animation:sb-fade 5s ease-out infinite}
+.sb-motion .sb-marquee{animation:sb-marquee 28s linear infinite}
+.sb-motion .sb-scan{animation:sb-scan 2.6s linear infinite}
+.sb-motion .sb-pop{animation:sb-pop .6s ease-out both}
+.sb-motion .sb-spin{animation:sb-spin 6s linear infinite}
+.sb-motion .sb-gridfloor{animation:sb-grid 2.5s linear infinite}
+.sb-motion .sb-blink{animation:sb-blink 1.4s ease-in-out infinite}
+.sb-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.sb-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(139,92,246,.28);border-color:rgba(167,139,250,.6)!important}
+.sb-btn{transition:transform .2s ease,filter .2s ease}
+.sb-btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.08)}
+.sb-link:hover{color:#FFFFFF!important}
+@supports (animation-timeline: view()){.sb-motion .sb-reveal{animation:sb-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+@media (prefers-reduced-motion: reduce){.sb-motion *{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body style="margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 10% -10%,rgba(124,58,237,.35),transparent 60%),radial-gradient(900px 600px at 100% 10%,rgba(34,211,238,.18),transparent 60%),#0A0618;font-family:Inter,system-ui,sans-serif;color:#fff">
+  <header style="max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center">
+    <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+      <img src="assets/logo.png" alt="" style="width:40px;height:40px;filter:drop-shadow(0 0 14px rgba(139,92,246,.7))">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;color:#fff">Soapy Boost</span>
+    </a>
+    <a href="index.html#precos" style="color:#C9C3E6;text-decoration:none;font-weight:500">Ver planos</a>
+  </header>
+
+  <main class="acc-wrap">
+    <section class="acc-hero" id="hero">
+      <span class="acc-plan" style="background:rgba(34,211,238,.15);color:#67E8F9;border:1px solid rgba(34,211,238,.4)">CONTA SOAPY BOOST</span>
+      <h1 id="heroTitle">Crie sua conta grátis e baixe o Soapy Boost</h1>
+      <p id="heroText">Leva 30 segundos. Sua conta guarda o seu plano e libera o Pro quando você assinar, sem reinstalar nada.</p>
+      <ul>
+        <li>✔ 10 otimizações essenciais grátis, para sempre</li>
+        <li>✔ Verificação: veja no Windows o que mudou</li>
+        <li>✔ Atualiza sozinho e desfaz tudo com um clique</li>
+      </ul>
+    </section>
+
+    <!-- Entrar / criar conta / recuperar senha -->
+    <section class="acc-card" id="auth" hidden>
+      <div class="acc-tabs" role="tablist">
+        <button type="button" data-tab="signup" class="on">Criar conta</button>
+        <button type="button" data-tab="login">Entrar</button>
+      </div>
+      <form id="fSignup" data-form="signup">
+        <label class="acc-field"><span>Seu nome</span><input name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="acc-field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="acc-field"><span>Senha (mínimo 8 caracteres)</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label class="acc-check"><input type="checkbox" name="terms" required> <span>Li e aceito os <a href="https://github.com/Marcelosoapy/soapy-boost/blob/main/TERMOS-DE-USO.txt" target="_blank" rel="noopener">termos de uso</a>.</span></label>
+        <button class="acc-btn" type="submit">Criar conta e baixar</button>
+      </form>
+      <form id="fLogin" data-form="login" hidden>
+        <label class="acc-field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="acc-field"><span>Senha</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="acc-btn" type="submit">Entrar</button>
+        <button class="acc-link" type="button" id="forgot">Esqueci minha senha</button>
+      </form>
+      <form id="fForgot" data-form="forgot" hidden>
+        <p style="color:#C9C3E6;margin-top:0">Digite seu e-mail. Enviamos um link para criar uma senha nova.</p>
+        <label class="acc-field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <button class="acc-btn" type="submit">Enviar link</button>
+        <button class="acc-link" type="button" data-back>Voltar</button>
+      </form>
+      <form id="fNewPass" data-form="newpass" hidden>
+        <p style="color:#C9C3E6;margin-top:0">Escolha sua nova senha.</p>
+        <label class="acc-field"><span>Nova senha (mínimo 8 caracteres)</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="acc-btn" type="submit">Salvar senha</button>
+      </form>
+      <div id="authMsg" class="acc-msg" hidden></div>
+    </section>
+
+    <!-- Painel de quem está logado -->
+    <section class="acc-card" id="panel" hidden>
+      <p style="margin:0;color:#A9A3C7">Olá, <strong id="pName" style="color:#fff"></strong></p>
+      <p style="margin:4px 0 18px;color:#A9A3C7;font-size:14px" id="pEmail"></p>
+      <div>Seu plano: <span class="acc-plan" id="pPlan">GRÁTIS</span> <span id="pExp" style="color:#A9A3C7;font-size:14px"></span></div>
+
+      <div id="baixar" style="margin-top:24px">
+        <button class="acc-btn" id="dl" type="button">⬇  Baixar o Soapy Boost para Windows</button>
+        <ol class="acc-steps">
+          <li>Extraia a pasta <b>Soapy Boost</b> num lugar fixo (ex.: <code>C:\Soapy Boost</code>).</li>
+          <li>Abra o <b>Soapy Boost.exe</b> e aceite o pedido de administrador.</li>
+          <li>Se aparecer «O Windows protegeu o computador»: <i>Mais informações › Executar assim mesmo</i>.</li>
+        </ol>
+      </div>
+
+      <div id="assinar" style="margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)">
+        <strong style="font-size:18px">Liberar o Pro</strong>
+        <p style="color:#A9A3C7;font-size:14px;margin:6px 0 0">Todas as 47 otimizações, painel NVIDIA/AMD, perfis por jogo e reaplicação automática.</p>
+        <div class="acc-row">
+          <button class="acc-btn ghost" data-buy="monthly" type="button">Mensal · R$ 24,90</button>
+          <button class="acc-btn" data-buy="annual" type="button">Anual · R$ 179,90 <small>(40% off)</small></button>
+          <button class="acc-btn ghost" data-buy="lifetime" type="button">Vitalício · R$ 269,90</button>
+        </div>
+      </div>
+      <div id="panelMsg" class="acc-msg" hidden></div>
+      <button class="acc-link" id="logout" type="button" style="margin-top:18px">Sair da conta</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="assets/conta.js"></script>
+</body>
+</html>

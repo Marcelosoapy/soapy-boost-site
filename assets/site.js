@@ -44,11 +44,16 @@
     clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove('show'); }, 4200);
   }
 
-  // Download e versão mais recente
+  // Download: passa pela página de conta (cadastro grátis antes de baixar)
   Array.prototype.forEach.call(document.querySelectorAll('[data-download], [data-plan="free"]'), function (a) {
-    if (C.download) a.href = C.download;
-    a.addEventListener('click', function () { say('Baixando o Soapy Boost… Extraia a pasta e abra o "Soapy Boost.exe".'); });
+    a.href = 'conta.html#baixar';
   });
+  // Já está logado? troca "Entrar" por "Minha conta"
+  try {
+    if (Object.keys(localStorage).some(function (k) { return /^sb-.*-auth-token$/.test(k); })) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-account-link]'), function (a) { a.textContent = 'Minha conta'; });
+    }
+  } catch (e) {}
   if (C.latestJson && window.fetch) {
     fetch(C.latestJson).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.version) return;
@@ -56,16 +61,11 @@
     }).catch(function () {});
   }
 
-  // Planos pagos
+  // Planos pagos: levam para a conta, onde o pagamento fica ligado ao e-mail do cliente
   Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (a) {
     var plan = a.getAttribute('data-plan');
     if (plan === 'free') return;
-    var url = (C.checkout || {})[plan];
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; return; }
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      say('Pagamentos abrem em breve! Baixe grátis agora: quando o Pro chegar, ele é liberado no mesmo app, sem reinstalar.');
-    });
+    a.href = 'conta.html?plano=' + plan + '#assinar';
   });
 
   // Discord
