@@ -13,5 +13,5 @@ window.SOAPY = {
   supabaseUrl: 'https://zndnjocydwxtfdujteuz.supabase.co',
   supabaseKey: 'sb_publishable_RiKdhMwLCqugFswU-U0BPQ_qGLt9Wlx',   // chave publicável (anon/publishable) — pode ficar no site
   discord: 'https://discord.gg/jrpAF8RjzX',
-  support: 'mailto:suportesoapyboost@hotmail.com'
+  support: 'mailto:suporte@soapyboost.com.br'
 };
