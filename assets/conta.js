@@ -126,6 +126,7 @@
       // assinatura vencida conta como Grátis
       if ((p === 'monthly' || p === 'annual') && r.data.plan_expires && new Date(r.data.plan_expires) < new Date()) p = 'free';
       $('ativar').hidden = p === 'free';
+      discordStatus();
       if (p !== 'free') listPcs();
       var el = $('pPlan');
       el.textContent = PLAN[p] || p.toUpperCase();
@@ -196,6 +197,40 @@
       function () { msg('panelMsg', 'Código copiado. Cole no app em Conta › Ativar.', 'ok'); },
       function () { document.execCommand('copy'); });
   };
+
+  // ------------------------------------------------------------------
+  //  Discord: conectar a conta e receber o cargo do plano
+  // ------------------------------------------------------------------
+  function discordCall(body) {
+    return sb.auth.getSession().then(function (s) {
+      var tok = s.data.session ? s.data.session.access_token : '';
+      return fetch(C.supabaseUrl + '/functions/v1/discord', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok, 'apikey': C.supabaseKey },
+        body: JSON.stringify(body)
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || j.error) throw new Error(j.error || ('Erro ' + r.status)); return j; }); });
+    });
+  }
+  function discordStatus() {
+    discordCall({ action: 'status' }).then(function (j) {
+      $('dcLink').textContent = j.linked ? 'Abrir o servidor' : 'Conectar Discord';
+      $('dcLink').onclick = j.linked ? function () { window.open(j.invite, '_blank', 'noopener'); } : discordStart;
+      $('dcUnlink').hidden = !j.linked;
+      if (j.linked) $('dcText').textContent = 'Conectado como ' + (j.name || 'seu usuário') + '. Seu cargo no servidor acompanha o seu plano automaticamente.';
+    }, function () { $('dcLink').onclick = discordStart; });
+  }
+  function discordStart() {
+    discordCall({ action: 'start' }).then(function (j) { location.href = j.url; }, function (e) { msg('panelMsg', e.message, 'err'); });
+  }
+  $('dcLink').onclick = discordStart;
+  $('dcUnlink').onclick = function () {
+    discordCall({ action: 'unlink' }).then(function () { $('dcText').textContent = 'Discord desconectado. Você pode conectar de novo quando quiser.'; discordStatus(); });
+  };
+  (function () {
+    var d = params.get('discord');
+    var T = { ok: 'Discord conectado! Você já está no servidor do Soapy Boost com o cargo do seu plano.', cancelado: 'Conexão com o Discord cancelada.', expirado: 'O link do Discord expirou. Clique em «Conectar Discord» de novo.', erro: 'Não foi possível conectar o Discord. Tente de novo.' };
+    if (d && T[d]) setTimeout(function () { msg('panelMsg', T[d], d === 'ok' ? 'ok' : 'err'); }, 600);
+  })();
 
   sb.auth.onAuthStateChange(function (ev, session) {
     if (ev === 'PASSWORD_RECOVERY') { show('auth'); tab('newpass'); return; }

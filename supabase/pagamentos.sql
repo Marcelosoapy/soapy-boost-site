@@ -134,3 +134,7 @@ on conflict (product_id) do update set plan = excluded.plan, label = excluded.la
 grant select, insert, update, delete on public.kiwify_products, public.purchases, public.licenses, public.webhook_log, public.profiles, public.downloads to service_role;
 grant usage, select on all sequences in schema public to service_role;
 grant execute on function public.recompute_plan(text), public.expire_plans() to service_role;
+
+-- Discord: qual conta do Discord pertence a cada conta do site
+alter table public.profiles add column if not exists discord_id text, add column if not exists discord_name text;
+create unique index if not exists profiles_discord_id_key on public.profiles (discord_id) where discord_id is not null;

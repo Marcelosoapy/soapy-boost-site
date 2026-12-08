@@ -117,5 +117,14 @@ Deno.serve(async (req) => {
 
   const r = await db.rpc("recompute_plan", { p_email: email });
   await log(event, email, !r.error, r.error ? "erro ao recalcular: " + r.error.message : `${plan} → ${status}`, b);
+
+  // Discord: acerta o cargo de quem já conectou a conta (não trava a resposta se falhar)
+  try {
+    await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/discord`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${serviceKey()}` },
+      body: JSON.stringify({ action: "sync", email }),
+    });
+  } catch (e) { console.error("discord sync", e); }
   return json({ ok: true, plan, status });
 });
