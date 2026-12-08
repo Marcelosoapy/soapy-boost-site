@@ -128,3 +128,9 @@ insert into public.kiwify_products (product_id, plan, label) values
   ('8bee5510-f294-11f1-98f6-db4f0511d9d4', 'annual',   'Soapy Boost Pro - Anual'),
   ('ba14c140-f294-11f1-97a8-4169419284bf', 'lifetime', 'Soapy Boost Pro - Vitalício')
 on conflict (product_id) do update set plan = excluded.plan, label = excluded.label;
+
+-- Projetos novos do Supabase não dão acesso automático às tabelas criadas por SQL:
+-- libera só para o servidor (funções com a chave secreta)
+grant select, insert, update, delete on public.kiwify_products, public.purchases, public.licenses, public.webhook_log, public.profiles, public.downloads to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant execute on function public.recompute_plan(text), public.expire_plans() to service_role;

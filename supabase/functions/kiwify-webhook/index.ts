@@ -42,11 +42,20 @@ const STATUS: Record<string, string> = {
 const DAYS: Record<string, number> = { monthly: 35, annual: 370 };
 
 async function log(event: string | null, email: string | null, ok: boolean, note: string, body: unknown) {
-  await db.from("webhook_log").insert({ event, email, ok, note, body });
+  const { error } = await db.from("webhook_log").insert({ event, email, ok, note, body });
+  if (error) console.error("webhook_log:", error.message);
 }
 
 Deno.serve(async (req) => {
-  if (req.method !== "POST") return json({ ok: true, info: "Soapy Boost — webhook Kiwify" });
+  if (req.method !== "POST") {
+    // diagnóstico simples (não mostra nenhum segredo)
+    const t = await db.from("kiwify_products").select("product_id", { count: "exact", head: true });
+    return json({
+      ok: true, info: "Soapy Boost — webhook Kiwify",
+      env: { serviceRole: !!Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), secretKeys: !!Deno.env.get("SUPABASE_SECRET_KEYS"), kiwifyToken: !!Deno.env.get("KIWIFY_TOKEN") },
+      db: t.error ? "erro: " + t.error.message : `ok (${t.count} produtos)`,
+    });
+  }
 
   const raw = await req.text();
   const token = Deno.env.get("KIWIFY_TOKEN") ?? "";
