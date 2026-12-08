@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como aumentar o FPS no League of Legends: configurações e otimização do PC — Soapy Boost</title>
+<meta name="description" content="Guia em português para ganhar FPS e reduzir o input lag no League of Legends: configurações do jogo, ajustes do Windows e como medir o ganho com benchmark.">
+<meta property="og:title" content="Como aumentar o FPS no League of Legends: configurações e otimização do PC — Soapy Boost">
+<meta property="og:description" content="Guia em português para ganhar FPS e reduzir o input lag no League of Legends: configurações do jogo, ajustes do Windows e como medir o ganho com benchmark.">
+<meta property="og:image" content="https://soapyboost.com.br/assets/logo.png">
+<meta name="theme-color" content="#0A0618">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0618}
+a{color:#67E8F9}a:hover{color:#A5F3FC}
+@keyframes sb-drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,60px) scale(1.15)}}
+@keyframes sb-drift2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-90px,40px) scale(.95)}}
+@keyframes sb-drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-70px)}}
+@keyframes sb-rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}50%{transform:translateY(-45vh) translateX(18px)}100%{transform:translateY(-95vh) translateX(-12px);opacity:0}}
+@keyframes sb-shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes sb-pulse{0%{box-shadow:0 0 0 0 rgba(255,122,26,.55),0 10px 40px rgba(255,122,26,.45)}70%{box-shadow:0 0 0 16px rgba(255,122,26,0),0 10px 40px rgba(255,122,26,.45)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0),0 10px 40px rgba(255,122,26,.45)}}
+@keyframes sb-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+@keyframes sb-knob{0%,30%{left:3px}45%,100%{left:19px}}
+@keyframes sb-track{0%,30%{background:rgba(255,255,255,.15)}45%,100%{background:#8B5CF6}}
+@keyframes sb-draw{0%{stroke-dashoffset:1200}55%,100%{stroke-dashoffset:0}}
+@keyframes sb-fade{0%,40%{opacity:1}70%,100%{opacity:.18}}
+@keyframes sb-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sb-scan{0%{top:0}100%{top:100%}}
+@keyframes sb-pop{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes sb-spin{to{transform:rotate(360deg)}}
+@keyframes sb-grid{from{background-position:0 0}to{background-position:0 60px}}
+@keyframes sb-blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sb-reveal{from{opacity:.55;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
+.sb-motion .sb-b1{animation:sb-drift1 14s ease-in-out infinite}
+.sb-motion .sb-b2{animation:sb-drift2 17s ease-in-out infinite}
+.sb-motion .sb-b3{animation:sb-drift3 12s ease-in-out infinite}
+.sb-motion .sb-bubble{animation:sb-rise linear infinite}
+.sb-motion .sb-grad{animation:sb-shine 5s linear infinite}
+.sb-motion .sb-cta{animation:sb-pulse 2.2s ease-out infinite}
+.sb-motion .sb-float{animation:sb-float 6s ease-in-out infinite}
+.sb-motion .sb-knob{animation:sb-knob 4s ease-out infinite}
+.sb-motion .sb-track{animation:sb-track 4s ease-out infinite}
+.sb-motion .sb-draw{stroke-dasharray:1200;animation:sb-draw 5s ease-out infinite}
+.sb-motion .sb-fade{animation:sb-fade 5s ease-out infinite}
+.sb-motion .sb-marquee{animation:sb-marquee 28s linear infinite}
+.sb-motion .sb-scan{animation:sb-scan 2.6s linear infinite}
+.sb-motion .sb-pop{animation:sb-pop .6s ease-out both}
+.sb-motion .sb-spin{animation:sb-spin 6s linear infinite}
+.sb-motion .sb-gridfloor{animation:sb-grid 2.5s linear infinite}
+.sb-motion .sb-blink{animation:sb-blink 1.4s ease-in-out infinite}
+.sb-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.sb-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(139,92,246,.28);border-color:rgba(167,139,250,.6)!important}
+.sb-btn{transition:transform .2s ease,filter .2s ease}
+.sb-btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.08)}
+.sb-link:hover{color:#FFFFFF!important}
+@supports (animation-timeline: view()){.sb-motion .sb-reveal{animation:sb-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+@media (prefers-reduced-motion: reduce){.sb-motion *{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=202612081717">
+<link rel="canonical" href="https://soapyboost.com.br/guias/lol">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Como aumentar o FPS no League of Legends: configurações e otimização do PC", "description": "Guia em português para ganhar FPS e reduzir o input lag no League of Legends: configurações do jogo, ajustes do Windows e como medir o ganho com benchmark.", "step": [{"@type": "HowToStep", "position": 1, "text": "Vídeo: Resolução nativa · Modo de janela = Tela cheia."}, {"@type": "HowToStep", "position": 2, "text": "Taxa de quadros = Hz do monitor ou \"Sem limite\" · Aguardar sincronização vertical = Desligado."}, {"@type": "HowToStep", "position": 3, "text": "Qualidade de personagem/ambiente/efeitos = Médio · Sombras = Desligadas."}, {"@type": "HowToStep", "position": 4, "text": "Desative \"Anti-aliasing\" se o FPS cair em lutas grandes."}]}</script>
+</head>
+<body style="margin:0;background:radial-gradient(1100px 600px at 0% -10%,rgba(124,58,237,.28),transparent 60%),#0A0618;font-family:Inter,system-ui,sans-serif;color:#D8D2F2">
+  <header style="max-width:860px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+    <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+      <img src="/assets/logo.png" alt="" style="width:40px;height:40px;filter:drop-shadow(0 0 14px rgba(139,92,246,.7))">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;color:#fff">Soapy Boost</span>
+    </a>
+    <nav style="display:flex;gap:18px;font-weight:500"><a href="/guias/" style="color:#C9C3E6;text-decoration:none">Guias</a><a href="/novidades" style="color:#C9C3E6;text-decoration:none">Novidades</a><a href="/#precos" style="color:#C9C3E6;text-decoration:none">Preços</a></nav>
+  </header>
+  <main class="legal">
+    <nav class="legal-nav"><a href="/guias/">← Todos os guias</a></nav>
+    <section>
+      <h1>League of Legends: mais FPS e menos input lag</h1>
+      <p class="legal-date">Guia Soapy Boost · atualizado em dezembro de 2026</p>
+      <p>O LoL guarda as configurações na conta e roda bem até em PCs fracos. Os engasgos costumam vir de programas em segundo plano (use o &quot;Antes da partida&quot;) e de limite de FPS errado.</p>
+      <h2>Configurações recomendadas no jogo</h2>
+      <ol><li>Vídeo: Resolução nativa · Modo de janela = Tela cheia.</li><li>Taxa de quadros = Hz do monitor ou &quot;Sem limite&quot; · Aguardar sincronização vertical = Desligado.</li><li>Qualidade de personagem/ambiente/efeitos = Médio · Sombras = Desligadas.</li><li>Desative &quot;Anti-aliasing&quot; se o FPS cair em lutas grandes.</li></ol>
+      <p>O League of Legends guarda as configurações na sua conta, então elas precisam ser ajustadas dentro do jogo. O Soapy Boost mostra este mesmo passo a passo na página <i>Perfis por jogo</i>.</p>
+      <h2>Ajustes do Windows que mais ajudam</h2>
+      <ul>
+        <li><b>Plano de energia de alto desempenho</b>, para o processador não reduzir o clock entre um quadro e outro.</li>
+        <li><b>Gravação em segundo plano (Xbox Game Bar / Game DVR) desligada</b>, se você não usa para gravar clipes.</li>
+        <li><b>Memória RAM no perfil XMP/EXPO na BIOS</b>: muitos PCs saem de fábrica com a memória mais lenta do que ela suporta. No CS2 e no Valorant isso costuma valer mais FPS do que qualquer ajuste do Windows.</li>
+        <li><b>Feche o que roda em segundo plano</b> antes da partida: navegador, OneDrive, launchers e apps de RGB.</li>
+        <li><b>Driver de vídeo atualizado</b>, direto do site da NVIDIA, AMD ou Intel.</li>
+      </ul>
+      <h2>Como saber se melhorou</h2>
+      <p>Não confie só na sensação. Jogue a mesma cena antes e depois das mudanças e compare o FPS médio, o <b>1% low</b> (os quadros mais lentos, que você sente como travadas) e os engasgos. O Soapy Boost faz essa medição na aba <i>Benchmark</i> e mostra o FPS ao vivo por cima do jogo com <b>Ctrl+Alt+F</b>, sem instalar nada dentro do jogo.</p>
+    </section>
+    <section style="border-color:rgba(139,92,246,.45);background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(34,211,238,.08))">
+      <h2 style="margin-top:0">Faça o Windows ajudar o jogo</h2>
+      <p>As configurações do jogo são metade do caminho. A outra metade é o Windows: plano de energia, gravação em segundo plano, agendamento da GPU, programas abertos e prioridade do jogo. O <b>Soapy Boost</b> mostra o que está atrapalhando no seu PC, aplica com um clique e desfaz tudo se você quiser. Ele também mede o FPS antes e depois, para você ver o ganho de verdade.</p>
+      <p><a href="/conta.html#baixar" style="display:inline-block;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,#FF8A1F,#FFB627);color:#1A1030;font-weight:800;text-decoration:none">Baixar grátis</a></p>
+    </section>
+
+    <section>
+      <h2 style="margin-top:0">Outros guias</h2>
+      <p><a href="/guias/cs2">Counter-Strike 2</a> · <a href="/guias/fortnite">Fortnite</a> · <a href="/guias/valorant">Valorant</a> · <a href="/guias/warzone">Call of Duty: Warzone</a> · <a href="/guias/apex">Apex Legends</a></p>
+    </section>
+    <p class="legal-foot" style="color:#8F88B0;font-size:13px">Soapy Boost · CNPJ 70.502.320/0001-25 · <a href="mailto:suporte@soapyboost.com.br">suporte@soapyboost.com.br</a> · <a href="/termos">Termos e privacidade</a></p>
+  </main>
+</body>
+</html>
