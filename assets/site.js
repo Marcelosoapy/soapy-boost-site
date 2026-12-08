@@ -73,4 +73,16 @@
     if (C.discord) { a.href = C.discord; a.target = '_blank'; a.rel = 'noopener'; }
     else a.addEventListener('click', function (ev) { ev.preventDefault(); say('O Discord dos Fundadores abre em breve.'); });
   });
+
+  // Programa Fundadores: vagas restantes (500 primeiros do Vitalício)
+  var slots = document.querySelectorAll('[data-founders-left]');
+  if (slots.length && C.supabaseUrl && C.supabaseKey && window.fetch) {
+    fetch(C.supabaseUrl + '/rest/v1/rpc/founders_left', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': C.supabaseKey }, body: '{}'
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
+      if (typeof n !== 'number') return;
+      var txt = n > 0 ? 'Restam ' + n + ' de 500 vagas.' : 'Vagas de Fundador esgotadas.';
+      Array.prototype.forEach.call(slots, function (el) { el.textContent = txt; });
+    }).catch(function () {});
+  }
 })();

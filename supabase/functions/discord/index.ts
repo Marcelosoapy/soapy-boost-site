@@ -136,6 +136,17 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
     const action = String(b.action ?? "");
 
+    // ---------- conferência diária (agendada no banco): quem venceu perde o cargo ----------
+    if (action === "sweep") {
+      const { data, error } = await db.rpc("expire_plans");
+      if (error) return json({ error: error.message }, 500);
+      let n = 0;
+      for (const row of (data ?? []) as { email: string; discord_id: string | null }[]) {
+        if (row.discord_id) { await syncMember(row.discord_id, null); n++; }
+      }
+      return json({ ok: true, expired: (data ?? []).length, roles_removed: n });
+    }
+
     // ---------- chamado pelo servidor (webhook de pagamento) ----------
     if (action === "sync") {
       const auth = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
