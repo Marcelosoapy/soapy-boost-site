@@ -2,6 +2,8 @@
 //  POST { action: "issue",  machine }     com o login do site (Authorization: Bearer <token do usuário>)
 //  POST { action: "remove", machine }     com o login do site
 //  POST { action: "refresh", token }      chamado pelo app, com o código atual
+//  POST { action: "settings_put", token, settings, computer }  app guarda a configuração na conta (Pro)
+//  POST { action: "settings_get", token }                      app baixa a configuração da conta
 // Segredo necessário: SOAPY_PRIVATE_KEY (PEM "BEGIN PRIVATE KEY" do kit privado).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -79,6 +81,32 @@ Deno.serve(async (req) => {
   const action = String(b.action ?? "");
 
   try {
+    // ---------- configuração na conta (app, com o código de ativação) ----------
+    if (action === "settings_put" || action === "settings_get") {
+      const parts = String(b.token ?? "").trim().split(".");
+      if (parts.length !== 3 || parts[0] !== "SB1") return json({ error: "código inválido" }, 400);
+      const data = unb64u(parts[1]);
+      const { pub } = await getKeys();
+      if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", pub, unb64u(parts[2]), data))) return json({ error: "assinatura inválida" }, 400);
+      const tk = JSON.parse(new TextDecoder().decode(data));
+      const { data: pr } = await db.from("profiles").select("id, email, plan, plan_expires").ilike("email", String(tk.email ?? "")).maybeSingle();
+      if (!pr || !activePlan(pr)) return json({ error: "Sua conta não tem um plano Pro ativo." }, 402);
+      const { data: lic } = await db.from("licenses").select("id").eq("user_id", pr.id).eq("machine_id", String(tk.mid ?? "")).maybeSingle();
+      if (!lic) return json({ error: "Este PC foi removido da sua conta." }, 403);
+      if (action === "settings_get") {
+        const { data: st } = await db.from("user_settings").select("data, computer, updated_at").eq("user_id", pr.id).maybeSingle();
+        return json({ ok: true, found: !!st, settings: st?.data ?? null, computer: st?.computer ?? null, updated_at: st?.updated_at ?? null });
+      }
+      const raw = JSON.stringify(b.settings ?? null);
+      if (!b.settings || typeof b.settings !== "object") return json({ error: "configuração vazia" }, 400);
+      if (raw.length > 300000) return json({ error: "configuração grande demais" }, 413);
+      const { error: we } = await db.from("user_settings").upsert({
+        user_id: pr.id, data: b.settings, computer: String(b.computer ?? "").slice(0, 80), updated_at: new Date().toISOString(),
+      });
+      if (we) return json({ error: we.message }, 500);
+      return json({ ok: true });
+    }
+
     // ---------- renovação automática pelo app ----------
     if (action === "refresh") {
       const parts = String(b.token ?? "").trim().split(".");
