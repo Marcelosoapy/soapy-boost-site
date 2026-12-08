@@ -20,7 +20,7 @@ const CLIENT_ID = Deno.env.get("DISCORD_CLIENT_ID") ?? "1579697504004341833";
 const CLIENT_SECRET = Deno.env.get("DISCORD_CLIENT_SECRET") ?? "";
 const BOT = Deno.env.get("DISCORD_BOT_TOKEN") ?? "";
 const GUILD = Deno.env.get("DISCORD_GUILD_ID") ?? "1579324945991868539";
-const SITE = "https://soapy-boost-site.henriquemarcelo1124.workers.dev";
+const SITE = "https://soapyboost.com.br";
 const REDIRECT = `${SB_URL}/functions/v1/discord`;
 const API = "https://discord.com/api/v10";
 
