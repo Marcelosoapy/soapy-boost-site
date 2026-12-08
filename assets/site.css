@@ -89,3 +89,9 @@ html{scroll-behavior:smooth}
 @keyframes lgFade{from{opacity:0}to{opacity:1}}
 @keyframes lgPop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 body.lg-open{overflow:hidden}
+.acc-pw{position:relative;display:block}
+.acc-pw input{padding-right:48px}
+.acc-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:#A9A3C7;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.acc-eye:hover,.acc-eye:focus-visible{color:#fff;background:rgba(255,255,255,.08);outline:none}
+.acc-eye svg{width:20px;height:20px}
+.acc-field .acc-pw{margin-bottom:0;color:inherit;font-size:inherit}
