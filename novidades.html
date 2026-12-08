@@ -59,7 +59,7 @@ a{color:#67E8F9}a:hover{color:#A5F3FC}
 @supports (animation-timeline: view()){.sb-motion .sb-reveal{animation:sb-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
 @media (prefers-reduced-motion: reduce){.sb-motion *{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=202612081717">
+<link rel="stylesheet" href="/assets/site.css?v=202612081932">
 <link rel="canonical" href="https://soapyboost.com.br/novidades">
 </head>
 <body style="margin:0;background:radial-gradient(1100px 600px at 0% -10%,rgba(124,58,237,.28),transparent 60%),#0A0618;font-family:Inter,system-ui,sans-serif;color:#D8D2F2">
@@ -85,9 +85,9 @@ a{color:#67E8F9}a:hover{color:#A5F3FC}
         list.forEach(function (r) {
           var body = (r.body || '').trim();
           var minor = (r.tag_name || '').replace(/^v/, '').split('.').slice(0, 2).join('.');
-          var big = /Novidades|Correções|Soapy Boost \d/.test(body) || !seen[minor];
+          var big = /^Soapy Boost \d|Novidades:/.test(body);
+          if (!big) { if (seen[minor]) return; seen[minor] = true; body = 'Melhorias e correções.'; }
           seen[minor] = true;
-          if (!big || !body) return;
           var d = new Date(r.published_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
           var lines = body.split(/\n/).map(function (l) { l = l.trim(); if (!l) return ''; if (/^[•\-*]/.test(l)) return '<li>' + esc(l.replace(/^[•\-*]\s*/, '')) + '</li>'; return '<p>' + esc(l) + '</p>'; }).join('');
           lines = lines.replace(/(<li>.*?<\/li>)+/g, function (m) { return '<ul>' + m + '</ul>'; });
