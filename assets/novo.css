@@ -193,7 +193,7 @@ h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.06; margin: 0; }
 .foot ul a { color: var(--muted); text-decoration: none; font-size: 15px; }
 .foot ul a:hover { color: var(--text); }
 .foot .about { color: var(--muted); font-size: 15px; margin: 14px 0 0; max-width: 340px; }
-.foot .legal { border-top: 1px solid rgba(130,150,255,0.08); padding: 22px 0 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13.5px; color: var(--dim); }
+.foot .legal-bar { border-top: 1px solid rgba(130,150,255,0.08); padding: 22px 0 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13.5px; color: var(--dim); }
 
 /* aviso rápido (site.js) */
 .sb-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: #151B45; border: 1px solid var(--line); color: var(--text); padding: 14px 20px; border-radius: 14px; transition: .3s; z-index: 99; }
@@ -260,3 +260,40 @@ h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.06; margin: 0; }
   .maker { padding: 26px 22px; }
   .demo-frame iframe { min-height: 520px; }
 }
+
+/* ===== páginas internas antigas vestidas com o visual novo (conta, termos, novidades, guias) ===== */
+body.inner { background: radial-gradient(ellipse 60% 40% at 50% -5%, rgba(99,102,241,0.20), transparent 70%), var(--bg); color: var(--text); }
+.legal { max-width: 860px; padding: 70px 24px 0; font-size: 16.5px; }
+.legal section { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 34px 38px; scroll-margin-top: 90px; }
+.legal h1 { font-family: inherit; font-weight: 800; letter-spacing: -0.03em; font-size: clamp(30px, 4vw, 42px); line-height: 1.1; }
+.legal h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin: 30px 0 8px; }
+.legal p, .legal li { color: #C3C8DE; }
+.legal a { color: var(--orange2); }
+.legal-nav a { background: rgba(255,255,255,0.04); border: 1px solid var(--line); font-weight: 700; color: #C9CEE4; }
+.legal-nav a:hover { border-color: var(--orange); color: var(--text); }
+.legal-date { color: var(--dim) !important; }
+.legal section[style*="gradient"] { background: linear-gradient(120deg, rgba(88,101,242,0.16), rgba(255,138,61,0.10)) !important; border-color: rgba(255,138,61,0.35) !important; }
+.legal div[style*="grid"] > a { background: rgba(255,255,255,0.035) !important; border: 1px solid var(--line) !important; border-radius: 18px !important; transition: border-color .2s, transform .2s; }
+.legal div[style*="grid"] > a:hover { border-color: var(--orange) !important; transform: translateY(-3px); }
+/* conta */
+.acc-wrap { padding-top: 70px; padding-bottom: 0; gap: 48px; }
+.acc-hero h1 { font-family: inherit; font-weight: 800; letter-spacing: -0.03em; }
+.acc-hero p { color: #C3C8DE; }
+.acc-card { background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border: 1px solid var(--line); border-radius: 26px; padding: 32px; box-shadow: 0 30px 80px rgba(10,20,80,0.35); }
+.acc-tabs { background: rgba(0,0,0,0.3); border-radius: 14px; }
+.acc-tabs button { font-family: inherit; font-weight: 700; color: var(--muted); }
+.acc-tabs button.on { background: rgba(255,138,61,0.16); color: var(--text); box-shadow: inset 0 0 0 1px rgba(255,138,61,0.45); }
+.acc-field span { color: #C9CEE4; font-weight: 600; }
+.acc-field input { font-family: inherit; font-size: 16px; background: rgba(5,8,24,0.7); border: 1px solid rgba(130,150,255,0.22); border-radius: 12px; min-height: 48px; }
+.acc-field input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,138,61,0.22); }
+.acc-btn { font-family: inherit; font-weight: 800; background: var(--orange); color: #1A0E04; border-radius: 14px; min-height: 50px; box-shadow: 0 10px 30px rgba(255,138,61,0.25); }
+.acc-btn.ghost { background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+.acc-link, .acc-check a { color: var(--orange2); font-family: inherit; }
+.acc-plan { font-family: inherit; }
+.lg-box { background: linear-gradient(180deg, #121738, #0A0E26); border-color: var(--line); box-shadow: 0 40px 120px rgba(0,0,0,0.6); }
+.lg-brand, .lg-title { font-family: inherit; font-weight: 800; }
+.lg-tabs button { font-family: inherit; }
+.lg-tabs button.on { background: rgba(255,138,61,0.18); color: var(--text); }
+.lg-body h2::before { background: linear-gradient(180deg, var(--orange), var(--cyan)); }
+.lg-body a { color: var(--orange2); }
+.sb-toast { font-family: inherit; }
