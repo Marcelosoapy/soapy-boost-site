@@ -335,3 +335,5 @@ body.inner { background: radial-gradient(ellipse 60% 40% at 50% -5%, rgba(99,102
 .ac-t { flex: 1 1 380px; color: #C9CEE4; font-size: 16px; }
 .ac-t strong { color: var(--text); }
 .ac-go { font-weight: 800; color: var(--green); white-space: nowrap; }
+.nav a { white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 961px) { .nav a { padding: 8px 9px; font-size: 14.5px; } .top .wrap { gap: 16px; } }
