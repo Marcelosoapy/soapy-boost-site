@@ -297,3 +297,25 @@ body.inner { background: radial-gradient(ellipse 60% 40% at 50% -5%, rgba(99,102
 .lg-body h2::before { background: linear-gradient(180deg, var(--orange), var(--cyan)); }
 .lg-body a { color: var(--orange2); }
 .sb-toast { font-family: inherit; }
+
+/* ===== faixa animada: Programa Fundadores ===== */
+.fstrip { position: relative; z-index: 60; display: flex; align-items: stretch; height: 42px; overflow: hidden; color: #1A0E04; font-size: 14px; font-weight: 700;
+  background: linear-gradient(90deg, #FF7A2F, #FFB04D, #FF8A3D, #FF6A3D, #FF7A2F); background-size: 300% 100%; animation: fs-bg 8s linear infinite; }
+.fstrip::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%); background-size: 250% 100%; animation: fs-shine 3.6s ease-in-out infinite; pointer-events: none; }
+.fs-run { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.fs-track { display: flex; width: max-content; animation: fs-move 38s linear infinite; }
+.fstrip:hover .fs-track { animation-play-state: paused; }
+.fs-seq { display: flex; align-items: center; white-space: nowrap; }
+.fs-item { padding: 0 18px; }
+.fs-item b { font-weight: 800; letter-spacing: .02em; }
+.fs-item .sb-hot, .fs-item [data-founders-left] { font-weight: 800; }
+.fs-dot { opacity: .55; font-size: 11px; }
+.fs-cta { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; padding: 0 22px; background: #0A0E24; color: #FFB37A; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.fs-cta:hover { color: #fff; }
+.fs-cta span { transition: transform .2s; }
+.fs-cta:hover span { transform: translateX(4px); }
+@keyframes fs-move { to { transform: translateX(-50%); } }
+@keyframes fs-bg { to { background-position: 300% 0; } }
+@keyframes fs-shine { 0% { background-position: 150% 0; } 60%, 100% { background-position: -100% 0; } }
+@media (max-width: 560px) { .fstrip { height: 38px; font-size: 13px; } .fs-cta { padding: 0 14px; } .fs-cta { font-size: 0; } .fs-cta::before { content: 'Garantir vaga'; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .fs-track { animation: none; } }
