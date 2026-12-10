@@ -46,7 +46,7 @@
 
   // Download: passa pela página de conta (cadastro grátis antes de baixar)
   Array.prototype.forEach.call(document.querySelectorAll('[data-download], [data-plan="free"]'), function (a) {
-    a.href = 'conta.html#baixar';
+    a.href = '/conta.html#baixar';
   });
   // Já está logado? troca "Entrar" por "Minha conta"
   try {
@@ -65,7 +65,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (a) {
     var plan = a.getAttribute('data-plan');
     if (plan === 'free') return;
-    a.href = 'conta.html?plano=' + plan + '#assinar';
+    a.href = '/conta.html?plano=' + plan + '#assinar';
   });
 
   // Discord
